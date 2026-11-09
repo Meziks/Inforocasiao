@@ -39,6 +39,14 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// --- Cabeçalhos de Segurança HTTP --------------------------------------------
+if (!headers_sent()) {
+    header('X-Frame-Options: SAMEORIGIN');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: geolocation=(), camera=(), microphone=()');
+}
+
 // --- Carregar núcleo ---------------------------------------------------------
 require BASE_PATH . '/app/helpers.php';
 require BASE_PATH . '/app/Database.php';
